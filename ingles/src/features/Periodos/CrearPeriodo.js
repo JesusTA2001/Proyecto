@@ -22,9 +22,12 @@ function CrearPeriodo({ open, onClose, onPeriodoCreado, periodoEditar }) {
       const partes = periodoEditar.descripcion.split('-');
       const formatFecha = (fecha) => {
         if (!fecha) return '';
+        const match = String(fecha).match(/^(\d{4}-\d{2}-\d{2})/);
+        if (match) {
+          return match[1];
+        }
         const date = new Date(fecha);
-        // Ajustar por zona horaria
-        date.setMinutes(date.getMinutes() + date.getTimezoneOffset());
+        if (isNaN(date.getTime())) return '';
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const day = String(date.getDate()).padStart(2, '0');
@@ -75,8 +78,8 @@ function CrearPeriodo({ open, onClose, onPeriodoCreado, periodoEditar }) {
     }
 
     // Validar formato de fechas
-    const fechaInicio = new Date(periodo.fechaInicio);
-    const fechaFin = new Date(periodo.fechaFin);
+    const fechaInicio = new Date(`${periodo.fechaInicio}T00:00:00`);
+    const fechaFin = new Date(`${periodo.fechaFin}T00:00:00`);
     if (isNaN(fechaInicio.getTime())) {
       setError('Fecha de inicio inválida');
       return;

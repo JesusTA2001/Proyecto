@@ -65,9 +65,21 @@ function AdministrarPeriodos() {
     setPeriodoModificar(null);
   };
 
+  // Interpretar fecha YYYY-MM-DD (o ISO) como fecha local sin desfase UTC
+  const parseFechaLocal = (fecha) => {
+    if (!fecha) return null;
+    const match = String(fecha).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (match) {
+      const [, year, month, day] = match;
+      return new Date(Number(year), Number(month) - 1, Number(day));
+    }
+    const parsed = new Date(fecha);
+    return isNaN(parsed.getTime()) ? null : parsed;
+  };
+
   const formatearFecha = (fecha) => {
-    if (!fecha) return 'N/A';
-    const date = new Date(fecha);
+    const date = parseFechaLocal(fecha);
+    if (!date) return 'N/A';
     return date.toLocaleDateString('es-MX', { 
       year: 'numeric', 
       month: 'long', 
@@ -76,10 +88,11 @@ function AdministrarPeriodos() {
   };
 
   const getEstadoPeriodo = (fechaFin) => {
-    if (!fechaFin) return { label: 'Sin fecha', color: 'default' };
+    const fin = parseFechaLocal(fechaFin);
+    if (!fin) return { label: 'Sin fecha', color: 'default' };
     
     const hoy = new Date();
-    const fin = new Date(fechaFin);
+    fin.setHours(23, 59, 59, 999);
     
     if (fin < hoy) {
       return { label: 'Finalizado', color: 'error' };

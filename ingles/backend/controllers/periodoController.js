@@ -8,8 +8,8 @@ exports.getPeriodos = async (req, res) => {
         id_Periodo,
         descripcion,
         año,
-        fecha_inicio,
-        fecha_fin
+        DATE_FORMAT(fecha_inicio, '%Y-%m-%d') as fecha_inicio,
+        DATE_FORMAT(fecha_fin, '%Y-%m-%d') as fecha_fin
       FROM Periodo
       ORDER BY año DESC, id_Periodo DESC
     `);
@@ -29,7 +29,7 @@ exports.getPeriodoById = async (req, res) => {
   try {
     const { id } = req.params;
     const [periodos] = await pool.query(
-      'SELECT id_Periodo, descripcion, año FROM Periodo WHERE id_Periodo = ?',
+      "SELECT id_Periodo, descripcion, año, DATE_FORMAT(fecha_inicio, '%Y-%m-%d') as fecha_inicio, DATE_FORMAT(fecha_fin, '%Y-%m-%d') as fecha_fin FROM Periodo WHERE id_Periodo = ?",
       [id]
     );
 
@@ -85,7 +85,7 @@ exports.createPeriodo = async (req, res) => {
 
     // Obtener el periodo creado
     const [nuevoPeriodo] = await pool.query(
-      'SELECT id_Periodo, descripcion, año, fecha_inicio, fecha_fin FROM Periodo WHERE id_Periodo = ?',
+      "SELECT id_Periodo, descripcion, año, DATE_FORMAT(fecha_inicio, '%Y-%m-%d') as fecha_inicio, DATE_FORMAT(fecha_fin, '%Y-%m-%d') as fecha_fin FROM Periodo WHERE id_Periodo = ?",
       [nuevoId]
     );
 
@@ -200,7 +200,7 @@ exports.updatePeriodo = async (req, res) => {
 
     // Obtener el periodo actualizado
     const [periodoActualizado] = await pool.query(
-      'SELECT id_Periodo, descripcion, año, fecha_inicio, fecha_fin FROM Periodo WHERE id_Periodo = ?',
+      "SELECT id_Periodo, descripcion, año, DATE_FORMAT(fecha_inicio, '%Y-%m-%d') as fecha_inicio, DATE_FORMAT(fecha_fin, '%Y-%m-%d') as fecha_fin FROM Periodo WHERE id_Periodo = ?",
       [id]
     );
 
