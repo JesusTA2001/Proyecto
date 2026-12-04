@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import '../../styles/Login.css';
 import api from '../../api/axios';
+import { setSessionToken, setCurrentUser } from '../../utils/session';
 import { IconButton } from '@mui/material';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 
@@ -30,9 +31,9 @@ function Login() {
       console.log('✅ Respuesta recibida:', response.data);
 
       if (response.data.success) {
-        // Guardar token y datos del usuario
-        localStorage.setItem('token', response.data.token);
-        localStorage.setItem('currentUser', JSON.stringify({
+        // Guardar token y datos del usuario aislados por pestaña
+        setSessionToken(response.data.token);
+        setCurrentUser({
           role: response.data.user.rol.toLowerCase(),
           usuario: response.data.user.usuario,
           numero_empleado: response.data.user.numero_empleado || response.data.user.id_Profesor || response.data.user.id_Administrador,
@@ -47,7 +48,7 @@ function Login() {
           direccion: response.data.user.direccion,
           estado: response.data.user.estado,
           ubicacion: response.data.user.ubicacion
-        }));
+        });
 
         // Redirigir según el rol
         const rol = response.data.user.rol.toLowerCase();

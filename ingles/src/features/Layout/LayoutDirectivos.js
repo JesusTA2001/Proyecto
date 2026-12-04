@@ -1,23 +1,13 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import CambiarContrasenaModal from '../Auth/CambiarContrasenaModal';
+import { getCurrentUser, clearSession } from '../../utils/session';
 import '../../styles/perfil-usuario.css';
 
 
 function LayoutDirectivos({children}) {
-  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openCambiarContrasena, setOpenCambiarContrasena] = useState(false);
-
-  const getCurrentUser = () => {
-    try {
-      const raw = localStorage.getItem('currentUser');
-      if (!raw) return null;
-      return JSON.parse(raw);
-    } catch (e) {
-      return null;
-    }
-  };
 
   const getCurrentUserFullName = () => {
     const user = getCurrentUser();
@@ -27,8 +17,8 @@ function LayoutDirectivos({children}) {
   };
 
   const handleLogout = () => {
-    try { localStorage.removeItem('currentUser'); } catch (e) {}
-    navigate('/login');
+    clearSession();
+    window.location.href = '/login';
   };
 
   const toggleMenu = () => {

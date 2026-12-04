@@ -18,6 +18,7 @@ import {
 import AddIcon from '@mui/icons-material/Add';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import api from '../../api/axios';
+import { getCurrentUser } from '../../utils/session';
 import CrearPeriodo from './CrearPeriodo';
 import '../../styles/perfil-usuario.css';
 
@@ -28,15 +29,6 @@ function AdministrarPeriodos() {
   const [periodoModificar, setPeriodoModificar] = useState(null);
 
   // Detectar si es directivo
-  const getCurrentUser = () => {
-    try {
-      const raw = localStorage.getItem('currentUser');
-      if (!raw) return null;
-      return JSON.parse(raw);
-    } catch (e) {
-      return null;
-    }
-  };
   const currentUser = getCurrentUser();
   const isDirectivo = currentUser && currentUser.role === 'directivo';
 

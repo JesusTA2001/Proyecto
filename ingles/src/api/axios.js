@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { getSessionToken, clearSession } from '../utils/session';
 
 // En producción (Vercel), frontend y backend están en el mismo dominio,
 // por lo que las llamadas a /api/* son siempre same-origin.
@@ -23,7 +24,7 @@ const api = axios.create({
 // Interceptor para agregar el token a cada petición
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('token');
+    const token = getSessionToken();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -47,8 +48,7 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       // Token inválido o expirado
-      localStorage.removeItem('token');
-      localStorage.removeItem('currentUser');
+      clearSession();
       window.location.href = '/login';
     }
     return Promise.reject(error);

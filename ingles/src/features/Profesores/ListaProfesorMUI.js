@@ -10,6 +10,7 @@ import VerProfesorModal from './VerProfesorModal';
 import ModificarProfesorModal from './ModificarProfesorModal';
 import VerHorarioModal from '../Horario/VerHorarioModal';
 import RestablecerContrasenaModal from '../Auth/RestablecerContrasenaModal';
+import { getCurrentUser } from '../../utils/session';
 
 export default function ListaProfesorMUI({ profesores = [], grupos = [], toggleEstado, agregarProfesor, actualizarProfesor }) {
   // --- Estados de Filtro (Solo término de búsqueda) ---
@@ -17,9 +18,7 @@ export default function ListaProfesorMUI({ profesores = [], grupos = [], toggleE
   // Se eliminaron selectedLocation y selectedStatus
   const apiRef = useGridApiRef();
 
-  const currentUser = React.useMemo(() => {
-    try { return JSON.parse(localStorage.getItem('currentUser') || 'null'); } catch (e) { return null; }
-  }, []);
+  const currentUser = React.useMemo(() => getCurrentUser(), []);
   const isDirectivo = currentUser && currentUser.role === 'directivo';
 
   // --- Estados de Modales ---

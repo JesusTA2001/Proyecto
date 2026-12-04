@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import '../../styles/DashboardAlumnos.css';
 import api from '../../api/axios';
+import { getCurrentUser, setCurrentUser } from '../../utils/session';
 
 // Colores para los niveles
 const nivelColors = {
@@ -25,7 +26,7 @@ const initialAttendance = [
 
 function DashboardAlumnos({ alumno }) {
   // Obtener datos del alumno logueado
-  const alumnoLogueado = alumno || JSON.parse(localStorage.getItem('currentUser') || '{}');
+  const alumnoLogueado = alumno || getCurrentUser() || {};
   
   // Estados para datos del estudiante desde la API
   const [datosPersonales, setDatosPersonales] = useState(null);
@@ -135,12 +136,12 @@ function DashboardAlumnos({ alumno }) {
           ...datosEditables
         }));
         
-        // Actualizar localStorage también
-        const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
-        localStorage.setItem('currentUser', JSON.stringify({
+        // Actualizar sessionStorage también
+        const currentUser = getCurrentUser() || {};
+        setCurrentUser({
           ...currentUser,
           ...datosEditables
-        }));
+        });
         
         alert('Datos actualizados exitosamente');
         setModalEditarDatos(false);

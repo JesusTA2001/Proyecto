@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { getCurrentUser } from '../../utils/session';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -60,15 +61,6 @@ function DashboardCoordinador() {
   const [nivelFilter, setNivelFilter] = useState('');
 
   // Determinar carrera del coordinador según el usuario logueado
-  const getCurrentUser = () => {
-    try {
-      const raw = localStorage.getItem('currentUser');
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return null;
-    }
-  };
-
   const currentUser = getCurrentUser();
   // Mapear coordinador a la carrera (código usado en `data/alumnos`) y su etiqueta legible
   const coordToCareer = {

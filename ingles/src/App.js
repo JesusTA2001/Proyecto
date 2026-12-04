@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react'; // Importa useMemo y useEffect
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import api from './api/axios';
+import { getSessionToken, setSessionToken, getCurrentUser } from './utils/session';
 
 // Estilos e Layout
 import './App.css';
@@ -89,13 +90,13 @@ function App() {
     const cargarDatos = async () => {
       try {
         setLoading(true);
-        const token = localStorage.getItem('token');
+        const token = getSessionToken();
         
         console.log('Token encontrado:', token ? 'SÍ' : 'NO');
         
         if (!token) {
           console.log('No hay token, creando token temporal para desarrollo...');
-          localStorage.setItem('token', 'temp_token_dev_' + Date.now());
+          setSessionToken('temp_token_dev_' + Date.now());
         }
 
         console.log('Cargando datos desde la API...');
@@ -963,17 +964,7 @@ function App() {
     }
   };
 
-  // --- Autenticación (Sin cambios) ---
-  const getCurrentUser = () => {
-    try {
-      const raw = localStorage.getItem('currentUser');
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return null;
-    }
-  };
-
-  // --- Lógica para datos de profesor (Sin cambios) ---
+  // --- Autenticación (sesión aislada por pestaña) ---
   const currentUser = useMemo(() => getCurrentUser(), []);
 
   const profesorLogueado = useMemo(() => {
@@ -1004,7 +995,7 @@ function App() {
     if (!user) return <Navigate to="/login" replace />;
     // Redirigir según rol
     if (user.role === 'profesor') return <Navigate to="/dashboard-profesor" replace />;
-    if (user.role === 'alumno') return <Navigate to="/dashboard-alumnos" replace />;
+    if (user.role === 'estudiante' || user.role === 'alumno') return <Navigate to="/dashboard-alumnos" replace />;
     if (user.role === 'coordinador') return <Navigate to="/dashboard-coordinador" replace />;
     if (user.role === 'directivo') return <Navigate to="/dashboard-directivos" replace />;
     // Administrador y roles no contemplados: mostrar dashboard general

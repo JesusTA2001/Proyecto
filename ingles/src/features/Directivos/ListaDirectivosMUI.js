@@ -9,6 +9,7 @@ import CrearDirectivoCoordinadorModal from './CrearDirectivoCoordinadorModal';
 import VerDirectivoCoordinadorModal from './VerDirectivoCoordinadorModal';
 import ModificarDirectivoCoordinadorModal from './ModificarDirectivoCoordinadorModal';
 import RestablecerContrasenaModal from '../Auth/RestablecerContrasenaModal';
+import { getCurrentUser } from '../../utils/session';
 
 const normalize = (str) => (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -21,13 +22,7 @@ export default function ListaDirectivosMUI({
   const [searchTerm, setSearchTerm] = React.useState('');
   const apiRef = useGridApiRef();
 
-  const currentUser = React.useMemo(() => {
-    try {
-      return JSON.parse(localStorage.getItem('currentUser') || 'null');
-    } catch (e) {
-      return null;
-    }
-  }, []);
+  const currentUser = React.useMemo(() => getCurrentUser(), []);
   const isDirectivo = currentUser && currentUser.role === 'directivo';
 
   const [openCreate, setOpenCreate] = React.useState(false);

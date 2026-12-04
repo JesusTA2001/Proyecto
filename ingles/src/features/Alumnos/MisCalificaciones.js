@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api/axios';
+import { getCurrentUser } from '../../utils/session';
 import '../../styles/DashboardAlumnos.css';
 
 function MisCalificaciones() {
@@ -11,7 +12,7 @@ function MisCalificaciones() {
     const cargarDatos = async () => {
       try {
         setIsLoading(true);
-        const alumnoLogueado = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        const alumnoLogueado = getCurrentUser() || {};
         
         if (!alumnoLogueado.numero_control) {
           console.error('No se encontró número de control');

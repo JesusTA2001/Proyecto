@@ -6,14 +6,13 @@ import CrearGrupoModal from './CrearGrupoModal';
 import VerGrupoModal from './VerGrupoModal';
 import ModificarGrupoModal from './ModificarGrupoModal';
 import EliminarGrupoModal from './EliminarGrupoModal';
+import { getCurrentUser } from '../../utils/session';
 
 export default function ListaGruposMUI({ grupos = [], profesores = [], alumnos = [], niveles = [], periodos = [], agregarGrupo, actualizarGrupo, eliminarGrupo, onPeriodoCreado }) {
   const [searchTerm, setSearchTerm] = React.useState('');
   const apiRef = useGridApiRef();
 
-  const currentUser = React.useMemo(() => {
-    try { return JSON.parse(localStorage.getItem('currentUser') || 'null'); } catch (e) { return null; }
-  }, []);
+  const currentUser = React.useMemo(() => getCurrentUser(), []);
   const isDirectivo = currentUser && currentUser.role === 'directivo';
 
   const [openCreate, setOpenCreate] = React.useState(false);

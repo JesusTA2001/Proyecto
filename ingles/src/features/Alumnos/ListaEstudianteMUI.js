@@ -9,6 +9,7 @@ import CrearAlumnoModal from './CrearAlumnoModal';
 import VerAlumnoModal from './VerAlumnoModal';
 import ModificarAlumnoModal from './ModificarAlumnoModal';
 import RestablecerContrasenaModal from '../Auth/RestablecerContrasenaModal';
+import { getCurrentUser } from '../../utils/session';
 
 export default function ListaEstudianteMUI({ alumnos, toggleEstado, agregarAlumno, actualizarAlumno }) {
   // --- Estados para filtros ---
@@ -20,9 +21,7 @@ export default function ListaEstudianteMUI({ alumnos, toggleEstado, agregarAlumn
   // --- Añadido: Referencia para el DataGrid ---
   const apiRef = useGridApiRef(); 
 
-  const currentUser = React.useMemo(() => {
-    try { return JSON.parse(localStorage.getItem('currentUser') || 'null'); } catch (e) { return null; }
-  }, []);
+  const currentUser = React.useMemo(() => getCurrentUser(), []);
   const isDirectivo = currentUser && currentUser.role === 'directivo';
 
   // --- Filtros personalizados ---

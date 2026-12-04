@@ -9,19 +9,14 @@ import CrearAdministradorModal from './CrearAdministradorModal';
 import VerAdministradorModal from './VerAdministradorModal';
 import ModificarAdministradorModal from './ModificarAdministradorModal';
 import RestablecerContrasenaModal from '../Auth/RestablecerContrasenaModal';
+import { getCurrentUser } from '../../utils/session';
 
 export default function ListaAdministradorMUI({ administradores = [], toggleEstado, agregarAdministrador, actualizarAdministrador }) {
   const [searchTerm, setSearchTerm] = React.useState('');
   const [selectedStatus] = React.useState('');
   const apiRef = useGridApiRef();
 
-  const currentUser = React.useMemo(() => {
-    try {
-      return JSON.parse(localStorage.getItem('currentUser') || 'null');
-    } catch (e) {
-      return null;
-    }
-  }, []);
+  const currentUser = React.useMemo(() => getCurrentUser(), []);
   const isDirectivo = currentUser && currentUser.role === 'directivo';
 
   const [openCreate, setOpenCreate] = React.useState(false);
